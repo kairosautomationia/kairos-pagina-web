@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro'
+import { siteUrl, waLink } from '../data/site.js'
+
+interface Props {
+  title: string
+  description: string
+  path: string
+  productName: string
+  businessType: string
+  context: string
+  flowTitle: string
+  flowNote: string
+  ctaText: string
+  modules: { icon: string; title: string; text: string }[]
+  flow: { title: string; text: string }[]
+  outcomeSlots: { label: string }[]
+  contactMessage: string
+}
+
+const { title, description, path, productName, businessType, context, flowTitle, flowNote, ctaText, modules, flow, outcomeSlots, contactMessage } = Astro.props
+const contact = waLink(contactMessage)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'es-EC',
+  ...(siteUrl ? { url: `${siteUrl}${path}` } : {}),
+  isPartOf: { '@type': 'WebSite', name: 'KAIROS' },
+}
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <section class="case-page-hero" aria-labelledby="case-page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta"><a href="/#casos">Casos de éxito</a><span aria-hidden="true">/</span><span>{businessType}</span></nav>
+      <span class="status status--active"><span class="status-dot" aria-hidden="true"></span>En producción</span>
+      <h1 id="case-page-title">{businessType}</h1>
+      <p class="case-page-lede">{context}</p>
+      <div class="hero-actions"><a class="pill pill-brand" href={contact} target="_blank" rel="noopener noreferrer">Pide una demo por WhatsApp<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a></div>
+    </div>
+  </section>
+
+  <section class="case-page-section" aria-labelledby="facts-title">
+    <div class="container case-page-grid">
+      <h2 id="facts-title">El contexto</h2>
+      <dl class="case-facts">
+        <div><dt>Tipo de negocio</dt><dd>{businessType}</dd></div>
+        <div><dt>País</dt><dd>Ecuador</dd></div>
+        <div><dt>Producto</dt><dd>{productName}</dd></div>
+        <div><dt>Estado</dt><dd>En producción</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="case-page-section case-page-section--alt" aria-labelledby="modules-title">
+    <div class="container">
+      <h2 id="modules-title">Qué hace el sistema</h2>
+      <ul class="case-modules case-modules--wide">
+        {modules.map((item) => <li><span class="icon-tile icon-tile--small"><svg class="icon" aria-hidden="true"><use href={`#i-${item.icon}`}/></svg></span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-page-section" aria-labelledby="flow-title">
+    <div class="container">
+      <h2 id="flow-title">{flowTitle}</h2>
+      <ol class="flow">{flow.map((item, index) => <li><span class="flow-step">0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol>
+      <p class="flow-note">{flowNote}</p>
+    </div>
+  </section>
+
+  <section class="case-page-section case-page-section--alt" aria-labelledby="results-title">
+    <div class="container">
+      <h2 id="results-title">Resultados medidos</h2>
+      <p class="case-page-note">Las cifras se publicarán cuando existan mediciones verificadas y permiso del cliente.</p>
+      {/* Cuando el cliente autorice y haya mediciones reales, completar aquí los resultados; no publicar estimaciones. */}
+      <dl class="case-slots case-slots--grid">{outcomeSlots.map((item) => <div><dt>{item.label}</dt><dd>[por completar con dato real y autorizado]</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="case-page-cta" aria-labelledby="case-cta-title">
+    <div class="container">
+      <h2 id="case-cta-title">¿Quieres verlo en tu negocio?</h2>
+      <p>{ctaText}</p>
+      <div class="hero-actions">
+        <a class="pill pill-brand" href={contact} target="_blank" rel="noopener noreferrer">Pide una demo por WhatsApp<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+        <a class="quiet-link" href="/#productos">Ver todos los productos <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

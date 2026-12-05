@@ -1,7 +1,15 @@
 import { siteUrl } from '../data/site.js'
 
 // Páginas públicas. Al agregar una página nueva, súmala aquí.
-const paths = ['/', '/casos/restaurante/', '/diagnostico.html']
+const paths = [
+  '/',
+  '/productos/restaurante/',
+  '/productos/dental/',
+  '/productos/kamira/',
+  '/productos/motor-sri/',
+  '/casos/restaurante/',
+  '/diagnostico.html',
+]
 
 // Sin PUBLIC_SITE_URL no hay dominio para armar URLs absolutas: se publica un sitemap vacío pero válido.
 export const GET = () => {

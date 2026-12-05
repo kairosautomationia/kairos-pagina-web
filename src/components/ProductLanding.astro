@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro'
+import { siteUrl, waLink } from '../data/site.js'
+
+interface Step { title: string; text: string }
+interface Faq { question: string; answer: string }
+interface Props {
+  name: string
+  title: string
+  description: string
+  path: string
+  audience: string
+  problem: string
+  steps: Step[]
+  includes: string[]
+  faqs: Faq[]
+  notIncluded: string[]
+  cta: string
+  message: string
+}
+
+const { name, title, description, path, audience, problem, steps, includes, faqs, notIncluded, cta, message } = Astro.props
+const contact = waLink(message)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  description,
+  inLanguage: 'es-EC',
+  ...(siteUrl ? { url: `${siteUrl}${path}` } : {}),
+  publisher: { '@type': 'Organization', name: 'KAIROS' },
+}
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
+  <section class="product-page-hero" aria-labelledby="product-page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta"><a href="/#productos">Productos</a><span aria-hidden="true">/</span><span>{name}</span></nav>
+      <p class="product-page-audience">{audience}</p>
+      <h1 id="product-page-title">{name}</h1>
+      <p class="product-page-lede">{problem}</p>
+      <div class="hero-actions">
+        <a class="pill pill-brand" href={contact} target="_blank" rel="noopener noreferrer">{cta}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+        <a class="quiet-link" href="#como-funciona">Ver cómo funciona <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-page-section" id="como-funciona" aria-labelledby="steps-title">
+    <div class="container">
+      <p class="section-label">Cómo funciona</p>
+      <h2 id="steps-title">Tres pasos claros.</h2>
+      <ol class="product-steps">
+        {steps.map((step, index) => <li><span class="flow-step">0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="product-page-section product-page-section--alt" aria-labelledby="includes-title">
+    <div class="container product-includes-grid">
+      <div><p class="section-label">Qué incluye</p><h2 id="includes-title">Hecho para este trabajo.</h2></div>
+      <ul class="product-includes">
+        {includes.map((item) => <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>{item}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="product-page-section" aria-labelledby="faq-title">
+    <div class="container product-faq-grid">
+      <div><p class="section-label">Preguntas frecuentes</p><h2 id="faq-title">Lo que conviene saber.</h2></div>
+      <div class="product-faq-list">
+        {faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="product-page-section product-page-section--alt" aria-labelledby="limits-title">
+    <div class="container product-limits">
+      <div><p class="section-label">Alcance</p><h2 id="limits-title">Lo que no hace.</h2><p>Preferimos dejar claros los límites antes de una demo.</p></div>
+      <ul>{notIncluded.map((item) => <li>{item}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="case-page-cta" aria-labelledby="product-cta-title">
+    <div class="container">
+      <h2 id="product-cta-title">¿Revisamos si encaja contigo?</h2>
+      <p>Cuéntanos cómo trabajas y qué necesitas resolver. Te respondemos por WhatsApp.</p>
+      <div class="hero-actions"><a class="pill pill-brand" href={contact} target="_blank" rel="noopener noreferrer">{cta}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a></div>
+    </div>
+  </section>
+</Base>

@@ -87,7 +87,7 @@ const faqs = [
           <div class="section-heading" data-reveal>
             <p class="section-label">Productos</p>
             <h2 id="products-title">Un sistema para cada tipo de negocio.</h2>
-            <p>Software listo para usar, con cobro mensual. Elige el tuyo y pide una demo por WhatsApp.</p>
+            <p>Conoce lo que resuelve cada producto y revisa si encaja con tu operación.</p>
           </div>
           <div class="product-grid">
             {products.map((product) => (
@@ -106,6 +106,7 @@ const faqs = [
                 {product.price && <p class="product-price">{product.price}</p>}
                 <div class="product-actions">
                   <a class="pill pill-brand" href={waLink(product.message)} target="_blank" rel="noopener noreferrer">{product.cta} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+                  <a class="quiet-link" href={product.page}>Conocer {product.name} <span aria-hidden="true">→</span></a>
                   {product.secondary && <a class="quiet-link" href={product.secondary.href}>{product.secondary.label} <span aria-hidden="true">→</span></a>}
                 </div>
               </article>
@@ -119,14 +120,14 @@ const faqs = [
         <div class="container">
           <div class="section-heading" data-reveal>
             <p class="section-label">Casos de éxito</p>
-            <h2 id="cases-title">Funcionando en un restaurante de verdad.</h2>
+            <h2 id="cases-title">Sistema en operación: panadería-cafetería con servicio de mesa en Ecuador.</h2>
             <p>Esto es lo que hace hoy el sistema en su operación diaria. Los resultados se publican con datos medidos.</p>
           </div>
           <article class="case-feature" data-reveal>
             <div class="case-feature-main">
               <span class="status status--active"><span class="status-dot" aria-hidden="true"></span>Piloto en producción</span>
               <h3>{restaurantCase.displayName}</h3>
-              <p>Un restaurante de Ecuador usa KAIROS Restaurante en su operación: desde que el mesero toma el pedido hasta el cierre de caja y el control del inventario.</p>
+              <p>Una panadería-cafetería con servicio de mesa en Ecuador usa KAIROS Restaurante en su operación, desde los pedidos por mesa hasta el cierre de caja y el inventario por receta.</p>
               <ul class="case-modules">
                 {restaurantModules.map((item) => (
                   <li>
@@ -143,7 +144,7 @@ const faqs = [
                 <div><dt>Diferencias de inventario (antes → después)</dt><dd>[por completar]</dd></div>
                 <div><dt>Testimonio del dueño o administrador</dt><dd>[por completar]</dd></div>
               </dl>
-              {/* NOTA PARA GUSTAVO: el nombre real del restaurante se agrega en src/data/site.js (restaurantCase.clientName) solo cuando el cliente lo autorice. Las cifras y el testimonio se llenan con datos reales, nunca estimados. */}
+              {/* Los resultados reales se completan cuando existan mediciones y permiso del cliente. No añadir nombre ni ciudad. */}
               <div class="case-actions">
                 <a class="pill pill-brand" href="/casos/restaurante/">Ver el caso completo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 <a class="quiet-link" href={demoUrl} target="_blank" rel="noopener noreferrer">Pide una demo <span aria-hidden="true">→</span><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>

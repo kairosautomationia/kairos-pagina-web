@@ -15,24 +15,15 @@ Análisis que lo originó: [`analisis-web.md`](./analisis-web.md). Aquí se cons
 3. **Casos de éxito.** Tarjeta del caso **«Restaurante en Ecuador (piloto en producción)»** en la portada y una **página propia** `/casos/restaurante/` (datos del caso, qué hace el sistema, cómo recorre un pedido, resultados, llamado a la acción). El caso anterior de Cake Art se conservó debajo como «Otro cliente».
 4. **Móvil y SEO básicos** (detalle abajo).
 
-## Lo que NO se inventó (marcadores «[por completar]»)
+## Datos del caso pendientes
 
-Se muestran en amarillo en la web para que se vean:
-- Precio mensual de KAIROS Restaurante.
-- Funciones y precio de Dental; estado de Motor SRI.
-- Resultados del caso: tiempo de cierre de caja, diferencias de inventario, errores de pedidos a cocina (antes → después).
-- Testimonio y firma; ciudad y fecha de inicio; foto o captura real del sistema.
+En la página del caso quedan espacios marcados para resultados reales: tiempo de cierre de caja, diferencias de inventario y errores de pedidos a cocina. No se publican cifras, testimonio, nombre ni ciudad sin mediciones y autorización.
 
-Lo único que se afirma del restaurante son los hechos que dio el equipo: mesas, cocina y barra con impresión, caja con cierre y reporte por correo, inventario por receta, en producción.
+Lo único que se afirma del negocio son los hechos confirmados: es una panadería-cafetería con servicio de mesa en Ecuador; usa mesas, impresión en cocina y barra, caja con cierre y reporte por correo, e inventario por receta.
 
-## NOTA PARA GUSTAVO: el nombre del restaurante
+## Nota del caso
 
-La web **no usa el nombre real**. Cuando el cliente lo autorice **por escrito**:
-1. Abre `src/data/site.js`.
-2. En `restaurantCase`, cambia `clientName: null` por `clientName: 'Nombre del restaurante'`.
-3. La portada, la página `/casos/restaurante/`, el título de la pestaña y la dirección de la vista previa usarán el nombre solos.
-
-Hay un comentario con esta misma nota en `src/data/site.js`, `src/pages/casos/restaurante.astro` y en la portada. No es visible para el público.
+El caso permanece anónimo: no añadir nombre, ciudad, cifras ni testimonio sin autorización del cliente.
 
 ## Móvil, SEO y accesibilidad
 
@@ -97,6 +88,32 @@ En Cloudflare Workers Builds, agregar la variable `PUBLIC_SITE_URL` en las varia
 8. Analítica sin cookies con eventos «clic en WhatsApp» (mejora 5).
 9. Imagen de vista previa 1200×630 propia: hoy se usa `Logo principal.png`, que tiene fondo transparente y puede verse mal al compartir.
 10. Medir con Lighthouse móvil en el sitio desplegado.
+
+## Tanda 2: que la web venda cada producto sola
+
+Fecha: 2026-12-05 · Rama: `director/web-productos`.
+
+### Hecho
+
+- Hay una ficha propia para cada producto: `/productos/restaurante/`, `/productos/dental/`, `/productos/kamira/` y `/productos/motor-sri/`.
+- Cada ficha explica el problema, a quién sirve, el flujo en tres pasos, lo que incluye, preguntas frecuentes y límites explícitos. No se muestran precios.
+- Las fichas usan el layout existente, metadatos específicos, canonical/Open Graph heredados del layout, datos estructurados de software y llamadas a WhatsApp con mensaje por producto.
+- La portada enlaza cada producto a su ficha. El menú compartido tiene un desplegable con acceso a las cuatro.
+- Sitemap actualizado con las cuatro fichas.
+- La página de caso usa el término «panadería-cafetería con servicio de mesa en Ecuador». Se añadió `CaseStudy.astro` como plantilla reutilizable. No se muestra nombre, ciudad, cifras ni testimonio del cliente. En el componente hay una nota para completar resultados solo con mediciones reales y autorización.
+- Los límites publicados incluyen: Kamira no transmite DAI ni se conecta con ECUAPASS; el Motor SRI no garantiza autorización del SRI; el alcance no confirmado de cada producto se indica como tal.
+
+### Verificación
+
+- Build: `corepack pnpm@12.3.4 run build`, exitoso; Astro generó la portada, el caso y las cuatro fichas. Se conserva el aviso de chunks grandes de Three.js.
+- `git diff --check`: sin errores. El sitemap compilado queda sin URLs absolutas mientras no se defina `PUBLIC_SITE_URL`.
+- No se hizo despliegue ni push.
+
+### Pendiente
+
+- Confirmar disponibilidad y condiciones comerciales antes de publicar precios o disponibilidad por producto.
+- Añadir resultados del caso únicamente cuando existan mediciones reales y autorización del cliente. El nombre y la ciudad se mantienen fuera del caso.
+- Verificar las rutas y navegación en un navegador y medir SEO después del despliegue; no se ejecutó esa revisión en esta tanda.
 
 **Notas técnicas**
 - El número de WhatsApp y el enlace de Cal.com ahora viven en `src/data/site.js` (antes estaban dentro de `index.astro`).

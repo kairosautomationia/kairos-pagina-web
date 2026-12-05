@@ -87,6 +87,15 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
         </button>
         <nav class="main-navigation" id="main-navigation" aria-label="Navegación principal">
           {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <details class="nav-products">
+            <summary>Ver productos</summary>
+            <div class="nav-products-list">
+              <a href="/productos/restaurante/">KAIROS Restaurante</a>
+              <a href="/productos/dental/">KAIROS Dental</a>
+              <a href="/productos/kamira/">Kamira</a>
+              <a href="/productos/motor-sri/">Motor SRI</a>
+            </div>
+          </details>
           <a class="pill pill-brand nav-cta" data-magnetic="0.25" href={demoLink} target="_blank" rel="noopener noreferrer">Pide una demo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
         </nav>
       </div>
