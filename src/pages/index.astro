@@ -1,9 +1,27 @@
 ---
+import Base from '../layouts/Base.astro'
 import Spotlight from '../components/Spotlight.astro'
-import '../styles/global.css'
+import { bookingUrl, whatsappNumber, siteUrl, waLink, products, restaurantCase, restaurantModules } from '../data/site.js'
 
-const bookingUrl = 'https://cal.com/kairos-buppna/kairos-lab-de-ia'
-const whatsappNumber = '593998730180'
+const demoUrl = waLink('Hola KAIROS, quiero pedir una demo de KAIROS Restaurante. Mi restaurante se llama: ')
+const pageTitle = 'KAIROS | Software para restaurantes en Ecuador'
+const pageDescription = 'Software para restaurantes en Ecuador: mesas, cocina y barra con impresión, caja con cierre e inventario por receta. Ya funciona en un restaurante. Pide una demo por WhatsApp.'
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'KAIROS',
+    ...(siteUrl ? { url: siteUrl, logo: `${siteUrl}/Documentos/Logo%20final.png` } : {}),
+    description: pageDescription,
+    address: { '@type': 'PostalAddress', addressLocality: 'Ambato', addressCountry: 'EC' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: `+${whatsappNumber}`, availableLanguage: 'es' },
+    sameAs: [
+      'https://www.instagram.com/kairos.automation.lab',
+      'https://www.facebook.com/profile.php?id=61587941937125',
+      'https://www.tiktok.com/@kairos.ia.lab',
+    ],
+  },
+]
 
 const capabilities = [
   { icon: 'code', title: 'Agencia de software', description: 'Páginas, aplicaciones y sistemas a la medida del trabajo real de tu empresa.' },
@@ -22,10 +40,6 @@ const control = [
   { icon: 'list', title: 'Todo queda registrado', description: 'Cada acción tiene fecha, origen y responsable.' },
   { icon: 'lock', title: 'Sus datos son suyos', description: 'Definimos contigo quién accede a qué.' },
 ]
-const apps = [
-  { name: 'KÁMIRA', type: 'Aplicación propia' },
-  { name: 'IONDU', type: 'Aplicación propia' },
-]
 const steps = [
   { number: '01', title: 'Diagnóstico', description: 'Entendemos tus procesos y ubicamos dónde se pierde tiempo.' },
   { number: '02', title: 'Diseño', description: 'Elegimos el camino adecuado para el problema real.' },
@@ -34,7 +48,7 @@ const steps = [
 ]
 const starts = [
   { icon: 'calendar', title: 'Agenda un diagnóstico', description: 'Una conversación para ubicar el problema.', cta: 'Elegir horario', href: bookingUrl, external: true },
-  { icon: 'chat', title: 'Escríbenos por WhatsApp', description: 'Cuéntanos qué te quita tiempo y te respondemos.', cta: 'Abrir WhatsApp', href: `https://wa.me/${whatsappNumber}`, external: true },
+  { icon: 'chat', title: 'Escríbenos por WhatsApp', description: 'Cuéntanos qué te quita tiempo y te respondemos.', cta: 'Abrir WhatsApp', href: waLink('Hola KAIROS, quiero contarles qué me quita tiempo en mi negocio: '), external: true },
   { icon: 'gauge', title: 'Haz el diagnóstico en línea', description: 'Responde unas preguntas y recibe una primera lectura.', cta: 'Empezar ahora', href: '/diagnostico.html', external: false },
 ]
 const faqs = [
@@ -45,89 +59,113 @@ const faqs = [
   { q: '¿Qué pasa con mis datos?', a: 'Son tuyos. Acordamos desde el inicio qué información se usa, quién puede verla y dónde se guarda.' },
   { q: '¿Dónde están y cómo empezamos?', a: 'Estamos en Ambato, Ecuador. Agenda un diagnóstico o escríbenos y vemos cómo trabajar contigo.' },
 ]
-const channels = [
-  { label: 'WhatsApp', href: `https://wa.me/${whatsappNumber}` },
-  { label: 'Instagram', href: 'https://www.instagram.com/kairos.automation.lab' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/kairos%E2%94%82automation-ia/posts/?feedView=all' },
-  { label: 'TikTok', href: 'https://www.tiktok.com/@kairos.ia.lab?is_from_webapp=1&sender_device=pc' },
-  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61587941937125&locale=es_LA' },
-  { label: 'Correo', href: 'mailto:kairosautomation.ia@gmail.com' },
-]
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#090b12" />
-    <meta name="description" content="KAIROS es una agencia de software, consultoría y laboratorio de IA que ayuda a empresas a identificar y resolver procesos que consumen tiempo, generan errores o limitan su crecimiento." />
-    <title>KAIROS | Lab de IA</title>
-    <link rel="icon" href="/favicon/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon/favicon-192.png" />
-    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  </head>
-  <body>
-    <svg class="sprite" aria-hidden="true" focusable="false">
-      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-      <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
-      <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-      <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
-      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-      <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
-    </svg>
-
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#inicio" aria-label="KAIROS — inicio">
-          <img src="/Documentos/Logo%20final.png" alt="" width="46" height="42" />
-          <span class="brand-copy"><strong>KAIROS</strong><small>AUTOMATION · IA</small></span>
-        </a>
-        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation">
-          <span></span><span></span>
-        </button>
-        <nav class="main-navigation" id="main-navigation" aria-label="Navegación principal">
-          <a href="#nosotros">Nosotros</a>
-          <a href="#soluciones">Soluciones</a>
-          <a href="#proceso">Proceso</a>
-          <a href="#caso">Caso de éxito</a>
-          <a href="#contacto">Contacto</a>
-          <a class="pill pill-brand nav-cta" data-magnetic="0.25" href={bookingUrl} target="_blank" rel="noopener noreferrer">Agendar diagnóstico <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="contenido">
+<Base title={pageTitle} description={pageDescription} path="/" jsonLd={jsonLd}>
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <div class="hero-3d" data-hero-3d aria-hidden="true"><canvas></canvas></div>
         <Spotlight id="spot-hero" class="spotlight--hero" fill="#8191e7" />
         <div class="container hero-grid">
-          <div class="hero-copy" data-reveal>
-            <h1 id="hero-title">Deja de apagar incendios a las 11 de la noche.</h1>
-            <p class="hero-lede">KAIROS es un lab de IA que convierte problemas de tu operación en soluciones.</p>
+          <div class="hero-copy">
+            <p class="hero-kicker">Software para restaurantes en Ecuador</p>
+            <h1 id="hero-title">Deja de apagar incendios en tu restaurante a las 11 de la noche.</h1>
+            <p class="hero-lede">KAIROS Restaurante junta mesas, cocina y barra, caja e inventario por receta en un solo sistema. Ya funciona en un restaurante de Ecuador.</p>
             <div class="hero-actions">
-              <a class="pill pill-brand" data-magnetic="0.35" href={bookingUrl} target="_blank" rel="noopener noreferrer">Agendar un diagnóstico <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="quiet-link" href="#soluciones">Conocer las soluciones <span aria-hidden="true">↓</span></a>
+              <a class="pill pill-brand" data-magnetic="0.35" href={demoUrl} target="_blank" rel="noopener noreferrer">Pide una demo por WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+              <a class="quiet-link" href="#productos">Ver los productos <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
         <div class="container hero-meta">
-          <span>Agencia de software · Consultoría · Laboratorio de IA</span>
+          <span>KAIROS Restaurante · Dental · KÁMIRA · Motor SRI</span>
           <span>Ambato, Ecuador</span>
+        </div>
+      </section>
+
+      <section class="products" id="productos" aria-labelledby="products-title">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="section-label">Productos</p>
+            <h2 id="products-title">Un sistema para cada tipo de negocio.</h2>
+            <p>Software listo para usar, con cobro mensual. Elige el tuyo y pide una demo por WhatsApp.</p>
+          </div>
+          <div class="product-grid">
+            {products.map((product) => (
+              <article class:list={['product', { 'product--featured': product.featured }]} id={`producto-${product.id}`} data-reveal>
+                <div class="product-top">
+                  <span class={`status status--${product.status.kind}`}><span class="status-dot" aria-hidden="true"></span>{product.status.label}</span>
+                  <p class="product-audience">{product.audience}</p>
+                </div>
+                <h3>{product.name}</h3>
+                <p class="product-summary">{product.summary}</p>
+                {product.points.length > 0 && (
+                  <ul class="product-points">
+                    {product.points.map((point) => <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{point}</li>)}
+                  </ul>
+                )}
+                {product.price && <p class="product-price">{product.price}</p>}
+                <div class="product-actions">
+                  <a class="pill pill-brand" href={waLink(product.message)} target="_blank" rel="noopener noreferrer">{product.cta} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+                  {product.secondary && <a class="quiet-link" href={product.secondary.href}>{product.secondary.label} <span aria-hidden="true">→</span></a>}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="products-note" data-reveal>¿Necesitas algo a la medida? También hacemos consultoría y automatización. <a href={bookingUrl} target="_blank" rel="noopener noreferrer">Agenda un diagnóstico<span class="sr-only"> (abre Cal.com en otra pestaña)</span></a>. En construcción: IONDU (aplicación propia).</p>
+        </div>
+      </section>
+
+      <section class="cases" id="casos" aria-labelledby="cases-title">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <p class="section-label">Casos de éxito</p>
+            <h2 id="cases-title">Funcionando en un restaurante de verdad.</h2>
+            <p>Esto es lo que hace hoy el sistema en su operación diaria. Los resultados se publican con datos medidos.</p>
+          </div>
+          <article class="case-feature" data-reveal>
+            <div class="case-feature-main">
+              <span class="status status--active"><span class="status-dot" aria-hidden="true"></span>Piloto en producción</span>
+              <h3>{restaurantCase.displayName}</h3>
+              <p>Un restaurante de Ecuador usa KAIROS Restaurante en su operación: desde que el mesero toma el pedido hasta el cierre de caja y el control del inventario.</p>
+              <ul class="case-modules">
+                {restaurantModules.map((item) => (
+                  <li>
+                    <span class="icon-tile icon-tile--small"><svg class="icon" aria-hidden="true"><use href={`#i-${item.icon}`}/></svg></span>
+                    <div><h4>{item.title}</h4><p>{item.text}</p></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <aside class="case-results" aria-label="Resultados del caso">
+              <p class="goals-label">Resultados medidos</p>
+              <dl class="case-slots">
+                <div><dt>Tiempo del cierre de caja (antes → después)</dt><dd>[por completar]</dd></div>
+                <div><dt>Diferencias de inventario (antes → después)</dt><dd>[por completar]</dd></div>
+                <div><dt>Testimonio del dueño o administrador</dt><dd>[por completar]</dd></div>
+              </dl>
+              {/* NOTA PARA GUSTAVO: el nombre real del restaurante se agrega en src/data/site.js (restaurantCase.clientName) solo cuando el cliente lo autorice. Las cifras y el testimonio se llenan con datos reales, nunca estimados. */}
+              <div class="case-actions">
+                <a class="pill pill-brand" href="/casos/restaurante/">Ver el caso completo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="quiet-link" href={demoUrl} target="_blank" rel="noopener noreferrer">Pide una demo <span aria-hidden="true">→</span><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+              </div>
+            </aside>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-study" id="caso-cake-art" aria-labelledby="case-title">
+        <div class="container">
+          <div class="case-head" data-reveal>
+            <div>
+              <p class="section-label">Otro cliente</p>
+              <h3 id="case-title">Más tiempo para hacer crecer el negocio.</h3>
+              <p class="case-text">Cake Art, Ecuador, recuperó tiempo al sistematizar parte de su operación.</p>
+            </div>
+            <div class="case-side"><div class="bars" data-bars aria-hidden="true"><canvas></canvas></div><p class="case-metric"><strong><span data-digits="20" data-suffix="+">20+</span></strong><span>horas recuperadas<br />cada semana</span></p></div>
+          </div>
+          <figure class="case-visual" data-reveal data-tilt="2">
+            <picture><source srcset="/Documentos/Caso%20de%20exito.webp" type="image/webp" /><img src="/Documentos/Caso%20de%20exito.jpeg" alt="Caso de éxito de KAIROS con Cake Art: sitio web, automatización y resultados" loading="lazy" width="1600" height="807"  decoding="async" /></picture>
+          </figure>
         </div>
       </section>
 
@@ -226,34 +264,6 @@ const channels = [
         </div>
       </section>
 
-      <section class="solutions" id="soluciones" aria-labelledby="solutions-title">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <p class="section-label">Qué hacemos</p>
-            <h2 id="solutions-title">Soluciones KAIROS</h2>
-            <p>El diagnóstico nos ayuda a elegir el camino adecuado para cada empresa.</p>
-          </div>
-          <div class="solution-grid">
-            <article class="solution-feature" data-reveal data-tilt="4">
-              <span class="status status--active"><span class="status-dot" aria-hidden="true"></span>Disponible</span>
-              <h3>KAIROS Solution</h3>
-              <p class="solution-type">Diagnóstico e implementación</p>
-              <p class="solution-copy">Analizamos tu operación, definimos la solución adecuada y la integramos contigo.</p>
-              <a class="pill pill-brand" data-magnetic="0.35" href={bookingUrl} target="_blank" rel="noopener noreferrer">Agendar un diagnóstico <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </article>
-            {apps.map((app) => (
-              <article class="solution-app" data-reveal data-tilt="5">
-                <div class="tape" aria-hidden="true"></div>
-                <div class="lock3d" data-lock aria-hidden="true"><canvas></canvas><svg class="padlock" viewBox="0 0 48 56" aria-hidden="true"><path class="padlock-shackle" d="M14 26V17a10 10 0 0 1 20 0v9" /><rect class="padlock-body" x="6" y="26" width="36" height="26" rx="6" /><circle class="padlock-key" cx="24" cy="38" r="3" /></svg></div>
-                <span class="status status--building"><span class="status-dot" aria-hidden="true"></span>En construcción</span>
-                <h3>{app.name}</h3>
-                <p class="solution-type">{app.type}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section class="process" id="proceso" aria-labelledby="process-title">
         <canvas class="wave-canvas" data-wave data-lines="26" data-amplitude="24" aria-hidden="true"></canvas>
         <div class="container process-container">
@@ -271,22 +281,6 @@ const channels = [
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section class="case-study" id="caso" aria-labelledby="case-title">
-        <div class="container">
-          <div class="case-head" data-reveal>
-            <div>
-              <p class="section-label">Caso de éxito</p>
-              <h2 id="case-title">Más tiempo para hacer crecer el negocio.</h2>
-              <p class="case-text">Cake Art, Ecuador, recuperó tiempo al sistematizar parte de su operación.</p>
-            </div>
-            <div class="case-side"><div class="bars" data-bars aria-hidden="true"><canvas></canvas></div><p class="case-metric"><strong><span data-digits="20" data-suffix="+">20+</span></strong><span>horas recuperadas<br />cada semana</span></p></div>
-          </div>
-          <figure class="case-visual" data-reveal data-tilt="2">
-            <picture><source srcset="/Documentos/Caso%20de%20exito.webp" type="image/webp" /><img src="/Documentos/Caso%20de%20exito.jpeg" alt="Caso de éxito de KAIROS con Cake Art: sitio web, automatización y resultados" loading="lazy" width="1600" height="807"  decoding="async" /></picture>
-          </figure>
         </div>
       </section>
 
@@ -369,27 +363,9 @@ const channels = [
         <div class="ripples" data-ripples aria-hidden="true"><canvas></canvas></div>
         <div class="container final-cta-inner" data-reveal>
           <h2 id="cta-title">¿Qué parte de tu negocio te gustaría hacer avanzar?</h2>
-          <a class="pill pill-brand" data-magnetic="0.35" href={bookingUrl} target="_blank" rel="noopener noreferrer">Agendar un diagnóstico <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="final-actions"><a class="pill pill-brand" data-magnetic="0.35" href={demoUrl} target="_blank" rel="noopener noreferrer">Pide una demo por WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a><a class="quiet-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">o agenda un diagnóstico <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-main">
-        <a class="brand brand-footer" href="#inicio" aria-label="KAIROS — volver al inicio">
-          <img src="/Documentos/Logo%20final.png" alt="" width="46" height="42" loading="lazy" />
-          <span class="brand-copy"><strong>KAIROS</strong><small>AUTOMATION · IA</small></span>
-        </a>
-        <p>Agencia de software, consultoría y laboratorio de IA.</p>
-        <ul class="footer-links" aria-label="Canales de contacto">
-          {channels.map((channel) => (
-            <li><a href={channel.href} target={channel.href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer">{channel.label} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          ))}
-        </ul>
-      </div>
-      <div class="container footer-legal"><span>© 2026 KAIROS</span><span>Ambato, Ecuador</span></div>
-    </footer>
-
     <script>
       import '../scripts/hero-3d.js'
       import '../scripts/three-scenes.js'
@@ -409,13 +385,6 @@ const channels = [
     <script>
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const revealItems = document.querySelectorAll('[data-reveal]')
-      const header = document.querySelector('.site-header')
-      const menuButton = document.querySelector('.menu-toggle')
-      const navigation = document.querySelector('#main-navigation')
-
-      const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 24)
-      syncHeader()
-      window.addEventListener('scroll', syncHeader, { passive: true })
 
       if (!reducedMotion && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('motion-ready')
@@ -467,25 +436,6 @@ const channels = [
         window.addEventListener('scroll', queue, { passive: true })
         window.addEventListener('resize', queue, { passive: true })
       }
-
-      const closeMenu = () => {
-        menuButton?.setAttribute('aria-expanded', 'false')
-        menuButton?.setAttribute('aria-label', 'Abrir menú')
-        navigation?.classList.remove('is-open')
-        header?.classList.remove('is-menu-open')
-      }
-
-      menuButton?.addEventListener('click', () => {
-        const expanded = menuButton.getAttribute('aria-expanded') === 'true'
-        menuButton.setAttribute('aria-expanded', String(!expanded))
-        menuButton.setAttribute('aria-label', expanded ? 'Abrir menú' : 'Cerrar menú')
-        navigation?.classList.toggle('is-open', !expanded)
-        header?.classList.toggle('is-menu-open', !expanded)
-      })
-
-      navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu))
-      window.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu() })
     </script>
-    <div class="tubes-layer" data-tubes aria-hidden="true"><canvas></canvas></div>
-  </body>
-</html>
+<div class="tubes-layer" data-tubes aria-hidden="true" slot="after"><canvas></canvas></div>
+</Base>

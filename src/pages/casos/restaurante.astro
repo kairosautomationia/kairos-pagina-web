@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro'
+import { siteUrl, waLink, restaurantCase, restaurantModules } from '../../data/site.js'
+
+// NOTA PARA GUSTAVO: esta página no usa el nombre real del restaurante. Cuando el cliente lo autorice,
+// se agrega en src/data/site.js (restaurantCase.clientName) y esta página lo toma sola.
+// Todo lo que dice «[por completar]» son datos que faltan: se llenan con cifras reales, nunca estimadas.
+const name = restaurantCase.displayName
+const title = `Caso de éxito: ${name} | KAIROS`
+const description = 'Cómo funciona KAIROS Restaurante en un restaurante de Ecuador: mesas, cocina y barra con impresión, caja con cierre y reporte por correo, inventario por receta.'
+const demoUrl = waLink('Hola KAIROS, vi el caso del restaurante y quiero una demo de KAIROS Restaurante. Mi restaurante se llama: ')
+
+const flow = [
+  { step: '1', title: 'Mesa', text: 'El mesero toma el pedido de la mesa.' },
+  { step: '2', title: 'Cocina y barra', text: 'El pedido sale impreso en la cocina y en la barra, cada uno con lo suyo.' },
+  { step: '3', title: 'Caja', text: 'Se cobra y la caja se cierra desde el sistema.' },
+  { step: '4', title: 'Reporte', text: 'El reporte del cierre llega por correo.' },
+]
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'es-EC',
+  ...(siteUrl ? { url: `${siteUrl}/casos/restaurante/` } : {}),
+  isPartOf: { '@type': 'WebSite', name: 'KAIROS' },
+}
+---
+
+<Base title={title} description={description} path="/casos/restaurante/" jsonLd={jsonLd}>
+  <section class="case-page-hero" aria-labelledby="case-page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta"><a href="/#casos">Casos de éxito</a> <span aria-hidden="true">/</span> <span>Restaurante</span></nav>
+      <span class="status status--active"><span class="status-dot" aria-hidden="true"></span>Piloto en producción</span>
+      <h1 id="case-page-title">{name}</h1>
+      <p class="case-page-lede">Un restaurante de Ecuador usa KAIROS Restaurante en su operación diaria: desde que el mesero toma el pedido hasta el cierre de caja y el control del inventario.</p>
+      <div class="hero-actions">
+        <a class="pill pill-brand" href={demoUrl} target="_blank" rel="noopener noreferrer">Pide una demo por WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-page-section" aria-labelledby="facts-title">
+    <div class="container case-page-grid">
+      <h2 id="facts-title">Datos del caso</h2>
+      <dl class="case-facts">
+        <div><dt>Cliente</dt><dd>{name}</dd></div>
+        <div><dt>Tipo de negocio</dt><dd>Restaurante</dd></div>
+        <div><dt>País</dt><dd>Ecuador</dd></div>
+        <div><dt>Producto</dt><dd>KAIROS Restaurante</dd></div>
+        <div><dt>Estado</dt><dd>En producción (piloto)</dd></div>
+        <div><dt>Ciudad y fecha de inicio</dt><dd>[por completar]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="case-page-section case-page-section--alt" aria-labelledby="done-title">
+    <div class="container">
+      <h2 id="done-title">Qué hace el sistema hoy en el restaurante</h2>
+      <ul class="case-modules case-modules--wide">
+        {restaurantModules.map((item) => (
+          <li>
+            <span class="icon-tile icon-tile--small"><svg class="icon" aria-hidden="true"><use href={`#i-${item.icon}`}/></svg></span>
+            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-page-section" aria-labelledby="flow-title">
+    <div class="container">
+      <h2 id="flow-title">Así recorre un pedido el sistema</h2>
+      <ol class="flow">
+        {flow.map((item) => (
+          <li><span class="flow-step">{item.step}</span><h3>{item.title}</h3><p>{item.text}</p></li>
+        ))}
+      </ol>
+      <p class="flow-note">En paralelo, el inventario se controla por receta: cada plato está ligado a sus ingredientes.</p>
+      <div class="media-slot" role="note">[por completar: foto o captura real del sistema en el restaurante, con permiso del cliente]</div>
+    </div>
+  </section>
+
+  <section class="case-page-section case-page-section--alt" aria-labelledby="results-title">
+    <div class="container">
+      <h2 id="results-title">Resultados</h2>
+      <p class="case-page-note">Publicamos solo cifras medidas en el restaurante. Estas quedan pendientes hasta tenerlas.</p>
+      <dl class="case-slots case-slots--grid">
+        <div><dt>Tiempo del cierre de caja (antes → después)</dt><dd>[por completar]</dd></div>
+        <div><dt>Diferencias de inventario (antes → después)</dt><dd>[por completar]</dd></div>
+        <div><dt>Errores de pedidos a cocina (antes → después)</dt><dd>[por completar]</dd></div>
+      </dl>
+      <figure class="quote-slot">
+        <blockquote>[por completar: testimonio del dueño o administrador, con su autorización]</blockquote>
+        <figcaption>[por completar: nombre y cargo, solo si el cliente lo autoriza]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case-page-cta" aria-labelledby="case-cta-title">
+    <div class="container">
+      <h2 id="case-cta-title">¿Quieres verlo funcionando en tu restaurante?</h2>
+      <p>Cuéntanos cómo trabajas y te mostramos KAIROS Restaurante en una demo.</p>
+      <div class="hero-actions">
+        <a class="pill pill-brand" href={demoUrl} target="_blank" rel="noopener noreferrer">Pide una demo por WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (abre WhatsApp en otra pestaña)</span></a>
+        <a class="quiet-link" href="/#productos">Ver todos los productos <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
