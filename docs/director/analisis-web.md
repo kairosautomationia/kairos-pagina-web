@@ -86,10 +86,10 @@ Fecha de consulta: **2026-12-05**. Método: búsqueda web. **Ninguna página fue
 ### Velocidad (por lectura de código; sin medición real)
 - **[V]** La portada importa 14 scripts en un solo bloque (`hero-3d`, `three-scenes`, `tubes-cursor`, `ripples`, `ascii-cube`, `liquid-glass`, `globe`, … ) y trae `three` + `cobe` + `threejs-components` como dependencias. La página puede tener más de una docena de canvas WebGL/2D (hero, orbe, morph, dos candados, barras, cubo ASCII, ondas, globo, cubo Rubik, teseracto, neón, tubos, ondas de cierre). [V que existen; el peso real en KB = **pendiente de medir** con el build final]
 - **[V]** Ya hay mitigaciones: liberan contextos WebGL fuera de pantalla, desactivan 3D en pantallas ≤700 px, con `pointer: coarse` o con ≤4 núcleos (`hero-3d.js:18`, `three-scenes.js:12`), fuentes no bloqueantes y `webp` en la imagen del caso. Esto es trabajo bueno que se conserva.
-- **[S]** Aun en móvil, el código de three.js probablemente se descarga y analiza aunque la escena no se pinte, porque las importaciones son estáticas. Se confirma con el análisis del `dist/`.
+- **[V]** `three` y el cursor de tubos se cargan con `import()` dinámico (`hero-3d.js`, `tubes-cursor.js`), no bloquean el primer pintado; el cursor solo corre con puntero fino. Corrección a mi sospecha inicial: no hay evidencia de que el móvil descargue three.js de más. Cuánto pesa el JS total en un teléfono = **pendiente de medir** con el `dist/` final.
 - **[S]** El contenido del hero (`data-reveal`) se oculta con JS después de pintarse (la clase `motion-ready` se agrega al cargar el script), lo que puede producir un parpadeo del titular y retrasar el LCP.
 - **[V]** `diagnostico.html` carga Font Awesome desde `cdnjs.cloudflare.com` y Google Fonts como hojas de estilo que bloquean el render.
-- **[V]** No hay analítica de ningún tipo (`grep` sin resultados): no se puede saber cuántos visitantes llegan ni cuántos tocan WhatsApp.
+- **[V]** No hay analítica de ningún tipo (`grep -r` de gtag/analytics/plausible/umami/fbq/clarity sin resultados en `src/` y `public/`): no se puede saber cuántos visitantes llegan ni cuántos tocan WhatsApp.
 
 ### SEO
 - **[V]** `<title>` = «KAIROS | Lab de IA»: sin palabra clave, sin rubro, sin ubicación.
