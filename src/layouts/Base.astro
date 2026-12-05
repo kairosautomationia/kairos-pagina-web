@@ -146,6 +146,17 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
         header?.classList.toggle('is-menu-open', !expanded)
       })
 
+      // El botón flotante de WhatsApp se esconde cuando ya hay otro botón de demo a la vista, para no taparlo.
+      const floating = document.querySelector('.wa-float')
+      if (floating && 'IntersectionObserver' in window) {
+        const visible = new Set()
+        const watcher = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)))
+          floating.classList.toggle('is-hidden', visible.size > 0)
+        })
+        document.querySelectorAll('main a.pill-brand, .contact-form').forEach((el) => watcher.observe(el))
+      }
+
       navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu))
       window.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu() })
     </script>
