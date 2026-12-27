@@ -9,6 +9,11 @@ El código compila y la simulación de publicación (`wrangler deploy --dry-run`
 
 **Qué hacer:** entra a Cloudflare → Workers → `kairos-pagina-web` → Builds, abre la última construcción y copia el mensaje de error. Con eso se puede arreglar.
 
+## Actualización: rama `ia/web-publicacion`
+- **Causa probable del fallo:** Cloudflare instala con pnpm 9.10.0, que se rompe con `pnpm-workspace.yaml` sin `packages` ("packages field missing or empty"). Se reprodujo fuera de Cloudflare; su registro no se pudo leer.
+- **Arreglo:** `packages` en `pnpm-workspace.yaml` y `packageManager` en `package.json`.
+- **Quitado del caso Cake Art:** la cifra de 20+ horas, la frase "recuperó tiempo" y la lámina con el testimonio. Los puntos 1 y 2 de "Qué falta de tu parte" quedan resueltos en esta rama.
+
 ## Qué cambia para el visitante
 - **Diagnóstico:** ya no promete un correo ni dice "enviado". El resultado sale en pantalla y la persona puede mandarlo por WhatsApp (ella pulsa enviar). Si WhatsApp no se abre, hay un enlace de respaldo y el correo.
 - **Contacto:** WhatsApp en el inicio y en el menú; número y correo escritos en la sección Contacto. El formulario abre WhatsApp con el mensaje listo.
