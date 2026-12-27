@@ -68,8 +68,8 @@
 
     var LEAD_STEP = {
         icon: 'fa-envelope', sectionLabel: 'Contexto',
-        title: 'Guarda tu avance y recibe tu reporte',
-        desc: 'Con tu nombre y correo te enviamos el diagnóstico completo apenas termines.'
+        title: 'Tus datos para el mensaje',
+        desc: 'El resultado aparece en esta pantalla al terminar. Tu nombre y correo solo se usan si decides enviarnos el resultado por WhatsApp.'
     };
 
     // --- Las 17 preguntas que sí puntúan (numeración 4-20, igual que el cuestionario original) ---
@@ -414,11 +414,12 @@
             '<div class="diag-lead-fields">' +
                 '<div class="diag-lead-field">' +
                     '<label for="leadName">Nombre</label>' +
-                    '<input type="text" class="diag-text-input" id="leadName" placeholder="Tu nombre" value="' + name.replace(/"/g, '&quot;') + '">' +
+                    '<input type="text" class="diag-text-input" id="leadName" autocomplete="name" placeholder="Tu nombre" value="' + name.replace(/"/g, '&quot;') + '">' +
                 '</div>' +
                 '<div class="diag-lead-field">' +
                     '<label for="leadEmail">Correo</label>' +
-                    '<input type="email" class="diag-text-input" id="leadEmail" placeholder="tu@empresa.com" value="' + email.replace(/"/g, '&quot;') + '">' +
+                    '<input type="email" class="diag-text-input" id="leadEmail" autocomplete="email" aria-describedby="leadEmailError" placeholder="tu@empresa.com" value="' + email.replace(/"/g, '&quot;') + '">' +
+                    '<p class="diag-field-error" id="leadEmailError" role="alert"></p>' +
                 '</div>' +
             '</div>';
 
@@ -428,7 +429,12 @@
         });
         document.getElementById('leadEmail').addEventListener('input', function (e) {
             contextAnswers.leadEmail = e.target.value;
+            document.getElementById('leadEmailError').textContent = '';
             updateNav();
+        });
+        document.getElementById('leadEmail').addEventListener('blur', function (e) {
+            var v = e.target.value.trim();
+            document.getElementById('leadEmailError').textContent = v && !isEmailValid(v) ? 'Revisa el correo: falta algo, por ejemplo ".com".' : '';
         });
 
         updateProgress();
@@ -578,12 +584,20 @@
         }
     }
 
+    function focusStepTitle() {
+        var title = document.querySelector('#stepCard h2, #stepCard .diag-question-text');
+        if (!title) return;
+        title.setAttribute('tabindex', '-1');
+        title.focus({ preventScroll: true });
+    }
+
     function goNext() {
         if (!isCurrentStepAnswered()) return;
 
         if (currentStep < TOTAL_STEPS - 1) {
             currentStep++;
             renderStep(currentStep);
+            focusStepTitle();
             document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
             finishQuiz();
@@ -594,6 +608,7 @@
         if (currentStep === 0) return;
         currentStep--;
         renderStep(currentStep);
+        focusStepTitle();
         document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -675,8 +690,7 @@
 
         var waBtn = document.getElementById('waCalBtn');
         if (waBtn) {
-            waBtn.disabled = true;
-            waBtn.innerHTML = '<i class="fas fa-check"></i> Diagnóstico enviado';
+            waBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Volver a abrir WhatsApp';
         }
 
         var step2 = document.getElementById('ctaStep2');
@@ -693,7 +707,7 @@
         lines.push('*Nuevo diagnóstico IA — KAIROS*');
         lines.push('');
         lines.push('👤 ' + (contextAnswers.leadName || 'Sin nombre') + (contextAnswers.leadEmail ? ' (' + contextAnswers.leadEmail + ')' : ''));
-        lines.push('🏢 ' + (contextAnswers.industria || 'Industria no especificada') + ' · ' + (contextAnswers.tamano || '¿?') + ' personas · ' + (contextAnswers.relacion || 'Rol no especificado'));
+        lines.push('🏢 ' + (contextAnswers.industria || 'Industria no especificada') + ' · ' + (contextAnswers.tamano || '¿?') + (contextAnswers.tamano === '1' ? ' persona' : ' personas') + ' · ' + (contextAnswers.relacion || 'Rol no especificado'));
         lines.push('');
         lines.push('📊 *Puntaje global: ' + Math.round(scores.total) + '/100 — ' + totalLevel.label + '*');
         lines.push(totalLevel.desc);
@@ -750,6 +764,7 @@
     function prepareWhatsAppLink(scores) {
         var text = buildWhatsAppMessage(scores);
         currentWaUrl = 'https://wa.me/' + KAIROS_WHATSAPP + '?text=' + encodeURIComponent(text);
+        document.getElementById('waFallback').href = currentWaUrl;
     }
 
     function renderResultsContext() {
@@ -757,7 +772,7 @@
         var parts = [];
         if (contextAnswers.leadName) parts.push(contextAnswers.leadName.trim());
         if (contextAnswers.industria) parts.push(contextAnswers.industria);
-        if (contextAnswers.tamano) parts.push(contextAnswers.tamano + ' personas');
+        if (contextAnswers.tamano) parts.push(contextAnswers.tamano + (contextAnswers.tamano === '1' ? ' persona' : ' personas'));
         el.textContent = parts.join(' · ');
     }
 
@@ -838,9 +853,13 @@
         prepareWhatsAppLink(scores);
 
         document.getElementById('diagForm').hidden = true;
+        document.querySelector('.diag-intro-note').hidden = true;
         document.querySelector('.diag-progress-wrap').hidden = true;
         var results = document.getElementById('results');
         results.hidden = false;
+        var heading = results.querySelector('h2');
+        heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
         results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -849,18 +868,19 @@
         answers = {};
         contextAnswers = {};
         document.getElementById('diagForm').hidden = false;
+        document.querySelector('.diag-intro-note').hidden = false;
         document.querySelector('.diag-progress-wrap').hidden = false;
         document.getElementById('results').hidden = true;
 
         var waBtn = document.getElementById('waCalBtn');
         if (waBtn) {
-            waBtn.disabled = false;
             waBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Enviar mi diagnóstico por WhatsApp';
         }
         var step2 = document.getElementById('ctaStep2');
         if (step2) step2.hidden = true;
 
         renderStep(0);
+        focusStepTitle();
         document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
