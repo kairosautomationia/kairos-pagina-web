@@ -856,3 +856,5 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; text-wrap: balance; }
 .diag-intro-note a { color: inherit; text-decoration: underline; }
 .diag-field-error { margin-top: 0.4rem; font-size: 0.9rem; color: #fca5a5; }
 .diag-main [tabindex="-1"]:focus { outline: none; }
+.diag-results-note a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+.diag-results { scroll-margin-top: 6rem; }

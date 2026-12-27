@@ -764,6 +764,7 @@
     function prepareWhatsAppLink(scores) {
         var text = buildWhatsAppMessage(scores);
         currentWaUrl = 'https://wa.me/' + KAIROS_WHATSAPP + '?text=' + encodeURIComponent(text);
+        document.getElementById('waFallback').href = currentWaUrl;
     }
 
     function renderResultsContext() {

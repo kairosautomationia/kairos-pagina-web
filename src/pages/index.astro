@@ -14,11 +14,10 @@ const capabilities = [
   { icon: 'bot', title: 'Laboratorio de IA', description: 'Probamos, medimos y llevamos la inteligencia artificial a tu operación, sin humo.' },
   { icon: 'workflow', title: 'Automatización', description: 'Conectamos WhatsApp, correo, hojas y sistemas para que lo repetitivo se haga solo.' },
 ]
-const panelRows = [
-  { text: 'Factura 1042 conciliada', state: 'Automático', kind: 'auto' },
-  { text: 'Pedido recibido por WhatsApp', state: 'Automático', kind: 'auto' },
-  { text: 'Cotización para cliente nuevo', state: 'Espera tu aprobación', kind: 'review' },
-  { text: 'Reclamo de un cliente', state: 'Necesita a tu equipo', kind: 'human' },
+const states = [
+  { title: 'Automático', kind: 'auto', description: 'Lo repetitivo avanza solo, con las reglas que tú defines.' },
+  { title: 'Espera tu aprobación', kind: 'review', description: 'Lo importante queda detenido hasta que una persona lo apruebe.' },
+  { title: 'Necesita a tu equipo', kind: 'human', description: 'Lo delicado, como un reclamo, pasa a una persona.' },
 ]
 const control = [
   { icon: 'shield', title: 'Tú decides qué se aprueba', description: 'Lo importante pasa por una persona antes de salir.' },
@@ -195,27 +194,11 @@ const channels = [
             <h2 id="screen-title">Ve tu operación completa en un solo lugar.</h2>
             <p>Cada pedido, tarea y seguimiento queda conectado. Ves qué avanzó, qué espera tu aprobación y qué necesita a una persona.</p>
           </div>
-          <div class="screen-device" data-reveal><div class="screen-stage">
-            <div class="panel" role="img" aria-label="Ejemplo de un panel de operación con tareas automáticas, aprobaciones pendientes y alertas para el equipo">
-              <div class="panel-top"><strong>Hoy · Operación</strong><span class="sample-tag">Datos de ejemplo</span></div>
-              <div class="panel-stats">
-                <div><span>Tareas automáticas</span><strong>128</strong></div>
-                <div><span>Esperan aprobación</span><strong>3</strong></div>
-                <div><span>Horas recuperadas</span><strong>21</strong></div>
-              </div>
-              <ul class="panel-rows">
-                {panelRows.map((row) => (
-                  <li><span>{row.text}</span><span class={`chip chip--${row.kind}`}>{row.state}</span></li>
-                ))}
-              </ul>
-            </div>
-            <div class="chat" role="img" aria-label="Ejemplo de conversación: un cliente pide una cotización y el asistente la prepara para aprobación del equipo">
-              <div class="chat-top"><span class="chat-dot"></span><strong>Asistente KAIROS</strong><span class="sample-tag">Ejemplo</span></div>
-              <p class="bubble bubble--in">Hola, ¿pueden enviarme una cotización?</p>
-              <p class="bubble bubble--out">Claro. La preparo ahora y una persona del equipo la aprueba antes de enviarla.</p>
-              <p class="bubble bubble--note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Enviada a aprobación</p>
-            </div>
-          </div></div>
+          <ul class="state-list" data-reveal>
+            {states.map((state) => (
+              <li><span class={`chip chip--${state.kind}`}>{state.title}</span><p>{state.description}</p></li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -236,9 +219,11 @@ const channels = [
           </div>
           <div class="goals" data-reveal>
             <p class="goals-label">Lo que buscamos en cada diagnóstico</p>
-            <div class="goal"><strong class="goal-number">20+</strong><span>horas por semana recuperadas en tareas repetitivas</span></div>
-            <div class="goal"><strong class="goal-number">24/7</strong><span>primera respuesta a quienes te escriben</span></div>
-            <div class="goal"><strong class="goal-number">100%</strong><span>de las decisiones importantes con aprobación humana</span></div>
+            <ul>
+              <li class="goal">Recuperar las horas que hoy se van en tareas repetitivas.</li>
+              <li class="goal">Que quien te escribe reciba pronto una primera respuesta.</li>
+              <li class="goal">Que las decisiones importantes pasen por una persona.</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -340,11 +325,12 @@ const channels = [
             <p>Escribe tu caso y lo recibimos por WhatsApp con el mensaje ya listo. Te respondemos con los siguientes pasos.</p>
             <p class="contact-direct">¿Prefieres escribir directo? <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp +593 99 873 0180</a><br /><a href={`mailto:${email}`}>{email}</a></p>
           </div>
-          <form class="contact-form" data-contact-form data-whatsapp={whatsappNumber} novalidate data-reveal>
+          <form class="contact-form" data-contact-form method="dialog" data-whatsapp={whatsappNumber} novalidate data-reveal>
             <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" aria-describedby="e-nombre" data-field required autocomplete="name" /><p class="field-error" id="e-nombre" role="alert"></p></div>
             <div class="field"><label for="f-empresa">Empresa <span>(opcional)</span></label><input id="f-empresa" name="empresa" data-field autocomplete="organization" /><p class="field-error"></p></div>
             <div class="field"><label for="f-contacto">Tu WhatsApp</label><input id="f-contacto" name="contacto" aria-describedby="e-contacto" data-field required inputmode="tel" autocomplete="tel" /><p class="field-error" id="e-contacto" role="alert"></p></div>
             <div class="field"><label for="f-problema">¿Qué proceso te quita más tiempo?</label><textarea id="f-problema" name="problema" aria-describedby="e-problema" data-field required rows="4"></textarea><p class="field-error" id="e-problema" role="alert"></p></div>
+            <noscript><p class="form-privacy">Sin JavaScript este formulario no envía: usa el enlace de WhatsApp o el correo.</p><style>.contact-form button[type="submit"] { display: none; }</style></noscript>
             <button class="pill pill-brand" type="submit">Enviar por WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <p class="form-status" data-form-status role="status"></p>
             <p class="form-privacy">Este formulario no guarda nada en la web: abre WhatsApp con tu mensaje escrito y solo se envía si tú pulsas enviar.</p>
