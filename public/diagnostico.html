@@ -10,8 +10,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon/favicon-192.png" />
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
 <link rel="stylesheet" href="diagnostico.css">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 </head>
 <body class="diag-body">
 
@@ -32,6 +34,8 @@
         <span class="diag-progress-text" id="progressText">Pregunta 1 de 21</span>
     </div>
 
+    <p class="diag-intro-note">Son 21 pasos. El resultado aparece en pantalla y mide qué tan preparada está tu empresa para usar IA. Si prefieres contarnos tu caso directamente, <a href="./#contacto">escríbenos</a>.</p>
+
     <form id="diagForm" novalidate>
         <div class="diag-step-card" id="stepCard"><!-- se llena dinámicamente por diagnostico.js --></div>
 
@@ -51,6 +55,7 @@
             <span class="section-tag"><i class="fas fa-clipboard-check"></i> Resultado</span>
             <h2 class="section-title">Tu diagnóstico de madurez para <span class="gradient-text">IA</span></h2>
             <p class="diag-results-context" id="resultsContext"></p>
+            <p class="diag-results-note">Es una orientación, no una auditoría: se calcula en tu navegador con tus respuestas. En las preguntas abiertas cuenta cuánto detalle das.</p>
         </div>
 
         <div class="diag-global-score">
@@ -83,7 +88,7 @@
 
         <div class="diag-cta-box">
             <h3>¿Quieres que un experto revise este resultado contigo?</h3>
-            <p>Primero envíanos tu diagnóstico por WhatsApp para saber el contexto de tu empresa.</p>
+            <p>Primero envíanos tu diagnóstico por WhatsApp para saber el contexto de tu empresa. Nada se envía hasta que tú pulses enviar.</p>
             <div class="diag-cta-buttons">
                 <button type="button" class="btn btn-primary btn-large" id="waCalBtn">
                     <i class="fab fa-whatsapp"></i> Enviar mi diagnóstico por WhatsApp
@@ -91,7 +96,7 @@
             </div>
 
             <div class="diag-cta-step2" id="ctaStep2" hidden>
-                <p class="diag-cta-step2-text"><i class="fas fa-circle-check"></i> Diagnóstico enviado. Ahora reserva tu cita de 45-60 minutos para revisarlo con un experto.</p>
+                <p class="diag-cta-step2-text"><i class="fas fa-circle-check"></i> Abrimos WhatsApp con tu mensaje: pulsa enviar allí. Luego puedes reservar una cita de 45-60 minutos para revisarlo.</p>
                 <a href="https://cal.com/kairos-buppna/kairos-lab-de-ia" class="btn btn-primary btn-large" target="_blank" rel="noopener" id="calBookBtn">
                     Reservar mi cita <i class="fas fa-arrow-right"></i>
                 </a>

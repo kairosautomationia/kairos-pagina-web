@@ -849,3 +849,10 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; text-wrap: balance; }
     .diag-restart { margin-top: 1.5rem; }
 }
 
+
+/* El atributo hidden gana a cualquier display de clase (el paso 2 del CTA se veía sin haber abierto WhatsApp) */
+[hidden] { display: none !important; }
+.diag-intro-note, .diag-results-note { margin: 0 auto 1.25rem; max-width: 46rem; font-size: 0.95rem; line-height: 1.6; color: #b6bccb; text-align: center; }
+.diag-intro-note a { color: inherit; text-decoration: underline; }
+.diag-field-error { margin-top: 0.4rem; font-size: 0.9rem; color: #fca5a5; }
+.diag-main [tabindex="-1"]:focus { outline: none; }
