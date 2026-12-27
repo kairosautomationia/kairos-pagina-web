@@ -1,6 +1,13 @@
 # Integración a main, 27 de diciembre de 2026
 
-Se pasó a `main` la rama `ia/web-simulaciones`, así que se publica en la web real.
+Se pasó a `main` la rama `ia/web-simulaciones`.
+
+## OJO: Cloudflare marcó la publicación como FALLIDA
+Los cambios están en `main`, pero **lo más probable es que la web real siga con una versión anterior** (no pude abrirla para comprobarlo). No es solo esta vez: la construcción también figura fallida en commits anteriores de `main`, al menos desde el 3 de noviembre.
+
+El código compila y la simulación de publicación (`wrangler deploy --dry-run`) pasa en una copia limpia, así que la causa parece estar en la configuración de Cloudflare.
+
+**Qué hacer:** entra a Cloudflare → Workers → `kairos-pagina-web` → Builds, abre la última construcción y copia el mensaje de error. Con eso se puede arreglar.
 
 ## Qué cambia para el visitante
 - **Diagnóstico:** ya no promete un correo ni dice "enviado". El resultado sale en pantalla y la persona puede mandarlo por WhatsApp (ella pulsa enviar). Si WhatsApp no se abre, hay un enlace de respaldo y el correo.
@@ -11,7 +18,7 @@ Se pasó a `main` la rama `ia/web-simulaciones`, así que se publica en la web r
 - **Celular:** arreglos en menú, teclado y formularios.
 
 ## Qué falta de tu parte
-**Urgente. Esto sigue publicado y no lo pude verificar:**
+**Urgente. Esto sigue en la web y no lo pude verificar:**
 1. Caso Cake Art: "20+ horas recuperadas cada semana". Está en el sitio desde su primera versión, pero no hay prueba guardada.
 2. La imagen del caso muestra un testimonio con nombre y foto, 5 estrellas, "+1", "100% finanzas automatizadas", "Tiempo real" y "Cliente verificado". Confirma que Cake Art lo autorizó y que es cierto.
    Si algo no se puede demostrar, pide que se quite (está en `src/pages/index.astro`, sección `caso`).
@@ -28,11 +35,13 @@ Se pasó a `main` la rama `ia/web-simulaciones`, así que se publica en la web r
 - Instala y compila.
 - En un navegador automático: portada a 320, 375, 667, 901, 1024 y 1440 px de ancho, menú en celular, formulario de contacto y diagnóstico completo, sin errores de JavaScript. No se envió ningún mensaje.
 - Otra IA revisó la rama por separado. Encontró las cifras de ejemplo y varios fallos menores, que se corrigieron.
-- No se probó en un teléfono real, ni con lector de pantalla, ni la publicación en Cloudflare.
+- No se probó en un teléfono real, ni con lector de pantalla, y la publicación en Cloudflare falló (ver arriba).
 
 Pendiente menor: con respuestas muy largas, el enlace de WhatsApp del diagnóstico queda muy largo y no se sabe si WhatsApp lo acepta entero.
 
 ## Ramas
+`ia/web-simulaciones` ya está mezclada, pero no se pudo borrar (GitHub respondió 403 desde esta sesión). Puedes borrarla en GitHub → Branches.
+
 Las ramas `director/*` no se tocaron. También cambian la portada y **van a chocar** con esta versión si se quieren mezclar después.
 
 La carpeta `docs/simulaciones/` es el registro anterior. Donde dice que ya no había cifras de ejemplo, todavía quedaban; se quitaron en esta integración.
