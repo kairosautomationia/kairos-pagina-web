@@ -10,7 +10,7 @@ El código compila y la simulación de publicación (`wrangler deploy --dry-run`
 **Qué hacer:** entra a Cloudflare → Workers → `kairos-pagina-web` → Builds, abre la última construcción y copia el mensaje de error. Con eso se puede arreglar.
 
 ## Actualización: rama `ia/web-publicacion`
-- **Causa probable del fallo:** Cloudflare instala con pnpm 9.10.0, que se rompe con `pnpm-workspace.yaml` sin `packages` ("packages field missing or empty"). Se reprodujo fuera de Cloudflare; su registro no se pudo leer.
+- **Cloudflare sigue fallando** en esta rama (commit `c7e098c`). Se corrigió un fallo real (pnpm 9.10.0 no instalaba: "packages field missing or empty"), pero no basta o no era la causa. Falta leer el registro en el panel.
 - **Arreglo:** `packages` en `pnpm-workspace.yaml` y `packageManager` en `package.json`.
 - **Quitado del caso Cake Art:** la cifra de 20+ horas, la frase "recuperó tiempo" y la lámina con el testimonio. Los puntos 1 y 2 de "Qué falta de tu parte" quedan resueltos en esta rama.
 
