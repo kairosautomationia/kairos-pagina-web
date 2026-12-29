@@ -2,7 +2,7 @@
 // Apagada sin el secreto CONTROL_API_KEY_SHA256 (SHA-256 en hexadecimal de la clave); el resto del sitio son archivos estáticos.
 const respuestas = {
   '/control/v1/health': () => ({ status: 'ok' }),
-  '/control/v1/usage': () => ({ period: new Date().toISOString().slice(0, 7), metrics: [] }),
+  '/control/v1/usage': () => ({ period: new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 7), metrics: [] }), // mes en Ecuador (UTC-5)
   '/control/v1/companies': () => ({ companies: [] }),
 }
 

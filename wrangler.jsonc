@@ -5,7 +5,7 @@
   "build": {
     "command": "pnpm run build"
   },
-  // Solo /control/v1 pasa por el script (lectura de KAIROS Control); lo demÃ¡s se sirve directo como archivo.
+  // Solo /control/v1 pasa por el script (lectura de KAIROS Control); lo demás se sirve directo como archivo.
   "main": "./worker/control.js",
   "assets": {
     "directory": "./dist",
