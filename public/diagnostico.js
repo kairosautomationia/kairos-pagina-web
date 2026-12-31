@@ -334,6 +334,27 @@
     var answers = {}; // { qNum: points | raw scale (1-5) | array de niveles | texto }
     var contextAnswers = {}; // { contextId | leadName | leadEmail: valor }
 
+    // Las respuestas sobreviven a una recarga: se guardan solo en esta pestaña.
+    var STORAGE_KEY = 'kairos-diagnostico';
+    var finished = false;
+
+    function saveProgress() {
+        try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step: currentStep, answers: answers, context: contextAnswers, finished: finished }));
+        } catch (e) { /* almacenamiento bloqueado: se sigue sin guardar */ }
+    }
+
+    function loadProgress() {
+        try {
+            var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
+            if (!saved || !STEPS[saved.step] || !saved.answers || !saved.context) return;
+            currentStep = saved.step;
+            answers = saved.answers;
+            contextAnswers = saved.context;
+            finished = saved.finished === true;
+        } catch (e) { /* dato ilegible o almacenamiento bloqueado: se empieza de cero */ }
+    }
+
     function isFirstQuestionOfSection(stepIndex) {
         for (var i = stepIndex - 1; i >= 0; i--) {
             if (STEPS[i].type === 'question') return STEPS[i].data.section !== STEPS[stepIndex].data.section;
@@ -366,7 +387,7 @@
 
         if (cq.type === 'select') {
             var current = contextAnswers[cq.id] || '';
-            bodyHtml = '<select class="diag-select" id="ctx_' + cq.id + '"><option value="" disabled' + (current ? '' : ' selected') + '>Selecciona una opción</option>';
+            bodyHtml = '<select class="diag-select" id="ctx_' + cq.id + '" aria-label="' + cq.title + '"><option value="" disabled' + (current ? '' : ' selected') + '>Selecciona una opción</option>';
             cq.options.forEach(function (opt) {
                 bodyHtml += '<option value="' + opt + '"' + (current === opt ? ' selected' : '') + '>' + opt + '</option>';
             });
@@ -571,6 +592,7 @@
     }
 
     function updateNav() {
+        saveProgress();
         var backBtn = document.getElementById('backBtn');
         var nextBtn = document.getElementById('nextBtn');
 
@@ -700,6 +722,15 @@
         }
     }
 
+    // Las respuestas libres se recortan para que el enlace de WhatsApp no crezca sin límite.
+    // Array.from evita partir un emoji por la mitad (encodeURIComponent fallaría).
+    var MAX_FREE_TEXT = 600;
+
+    function clip(text) {
+        var chars = Array.from(text);
+        return chars.length > MAX_FREE_TEXT ? chars.slice(0, MAX_FREE_TEXT).join('') + '…' : text;
+    }
+
     function buildWhatsAppMessage(scores) {
         var totalLevel = getLevel(scores.total);
         var lines = [];
@@ -723,14 +754,14 @@
         var problema = (answers[4] || '').trim();
         if (problema) {
             lines.push('*Problema principal a resolver:*');
-            lines.push(problema);
+            lines.push(clip(problema));
             lines.push('');
         }
 
         var proceso = (answers[11] || '').trim();
         if (proceso) {
             lines.push('*Proceso a mejorar:*');
-            lines.push(proceso);
+            lines.push(clip(proceso));
             lines.push('');
         }
 
@@ -848,6 +879,8 @@
     }
 
     function finishQuiz() {
+        finished = true;
+        saveProgress();
         var scores = computeScores();
         renderResults(scores);
         prepareWhatsAppLink(scores);
@@ -867,6 +900,7 @@
         currentStep = 0;
         answers = {};
         contextAnswers = {};
+        finished = false;
         document.getElementById('diagForm').hidden = false;
         document.querySelector('.diag-intro-note').hidden = false;
         document.querySelector('.diag-progress-wrap').hidden = false;
@@ -885,7 +919,9 @@
     }
 
     function init() {
-        renderStep(0);
+        loadProgress();
+        var restoreResults = finished;
+        renderStep(currentStep);
 
         document.getElementById('nextBtn').addEventListener('click', goNext);
         document.getElementById('backBtn').addEventListener('click', goBack);
@@ -894,11 +930,13 @@
 
         document.getElementById('diagForm').addEventListener('submit', function (e) { e.preventDefault(); });
         document.getElementById('diagForm').addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
                 e.preventDefault();
                 goNext();
             }
         });
+
+        if (restoreResults) finishQuiz();
     }
 
     document.addEventListener('DOMContentLoaded', init);
