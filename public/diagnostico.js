@@ -344,10 +344,36 @@
         } catch (e) { /* almacenamiento bloqueado: se sigue sin guardar */ }
     }
 
+    // Solo se restaura lo que tiene la forma esperada; si algo no cuadra, se descarta todo.
+    function isPlainObject(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+    }
+
+    function isIndex(value, length) {
+        return Number.isInteger(value) && value >= 0 && value < length;
+    }
+
+    function isValidAnswer(num, value) {
+        var q = QUESTIONS.filter(function (item) { return String(item.num) === num; })[0];
+        if (!q) return false;
+        if (q.type === 'text') return typeof value === 'string';
+        if (q.type === 'scale5') return isIndex(value - 1, 5);
+        if (q.type === 'multi') return Array.isArray(value) && value.every(function (i) { return isIndex(i, q.options.length); });
+        return isIndex(value, q.options.length);
+    }
+
+    function isValidProgress(saved) {
+        return isPlainObject(saved) && isIndex(saved.step, TOTAL_STEPS) &&
+            isPlainObject(saved.context) &&
+            Object.keys(saved.context).every(function (key) { return typeof saved.context[key] === 'string'; }) &&
+            isPlainObject(saved.answers) &&
+            Object.keys(saved.answers).every(function (num) { return isValidAnswer(num, saved.answers[num]); });
+    }
+
     function loadProgress() {
         try {
             var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-            if (!saved || !Number.isInteger(saved.step) || !STEPS[saved.step] || !saved.answers || !saved.context) return;
+            if (!isValidProgress(saved)) return;
             currentStep = saved.step;
             answers = saved.answers;
             contextAnswers = saved.context;
@@ -924,13 +950,7 @@
     function init() {
         loadProgress();
         var restoreResults = finished;
-        try {
-            renderStep(currentStep);
-            if (restoreResults) finishQuiz();
-        } catch (e) {
-            // Lo guardado no sirve (otro formato o alterado): se empieza de cero.
-            restart();
-        }
+        renderStep(currentStep);
 
         document.getElementById('nextBtn').addEventListener('click', goNext);
         document.getElementById('backBtn').addEventListener('click', goBack);
@@ -944,6 +964,8 @@
                 goNext();
             }
         });
+
+        if (restoreResults) finishQuiz();
     }
 
     document.addEventListener('DOMContentLoaded', init);
