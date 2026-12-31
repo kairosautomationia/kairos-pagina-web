@@ -84,6 +84,19 @@ const channels = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+    <noscript>
+      <style is:inline>
+        /* Sin JavaScript el botón del menú no puede abrirlo: se muestran los enlaces. */
+        @media (max-width: 900px) {
+          body .site-header { position: static; }
+          body .header-inner { flex-wrap: wrap; }
+          body .menu-toggle { display: none; }
+          body .main-navigation { position: static; display: flex; flex-wrap: wrap; align-items: center; width: 100%; gap: 0 18px; padding: 0 0 16px; border: 0; background: none; }
+          body .main-navigation > a:not(.pill) { padding-block: 10px; border: 0; }
+          body .main-navigation .pill { margin-top: 6px; }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <svg class="sprite" aria-hidden="true" focusable="false">
@@ -106,9 +119,9 @@ const channels = [
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#inicio" aria-label="KAIROS — inicio">
+        <a class="brand" href="#inicio" aria-label="KAIROS AUTOMATION · IA — inicio">
           <img src="/Documentos/Logo%20final.png" alt="" width="46" height="42" />
-          <span class="brand-copy"><strong>KAIROS</strong><small>AUTOMATION · IA</small></span>
+          <span class="brand-copy"><strong>KAIROS</strong> <small>AUTOMATION · IA</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-navigation">
           <span></span><span></span>
@@ -365,9 +378,9 @@ const channels = [
 
     <footer class="site-footer">
       <div class="container footer-main">
-        <a class="brand brand-footer" href="#inicio" aria-label="KAIROS — volver al inicio">
+        <a class="brand brand-footer" href="#inicio" aria-label="KAIROS AUTOMATION · IA — volver al inicio">
           <img src="/Documentos/Logo%20final.png" alt="" width="46" height="42" loading="lazy" />
-          <span class="brand-copy"><strong>KAIROS</strong><small>AUTOMATION · IA</small></span>
+          <span class="brand-copy"><strong>KAIROS</strong> <small>AUTOMATION · IA</small></span>
         </a>
         <p>Agencia de software, consultoría y laboratorio de IA.</p>
         <ul class="footer-links" aria-label="Canales de contacto">

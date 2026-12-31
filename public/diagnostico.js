@@ -334,6 +334,53 @@
     var answers = {}; // { qNum: points | raw scale (1-5) | array de niveles | texto }
     var contextAnswers = {}; // { contextId | leadName | leadEmail: valor }
 
+    // Las respuestas sobreviven a una recarga: se guardan solo en esta pestaña.
+    var STORAGE_KEY = 'kairos-diagnostico';
+    var finished = false;
+
+    function saveProgress() {
+        try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ step: currentStep, answers: answers, context: contextAnswers, finished: finished }));
+        } catch (e) { /* almacenamiento bloqueado: se sigue sin guardar */ }
+    }
+
+    // Solo se restaura lo que tiene la forma esperada; si algo no cuadra, se descarta todo.
+    function isPlainObject(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+    }
+
+    function isIndex(value, length) {
+        return Number.isInteger(value) && value >= 0 && value < length;
+    }
+
+    function isValidAnswer(num, value) {
+        var q = QUESTIONS.filter(function (item) { return String(item.num) === num; })[0];
+        if (!q) return false;
+        if (q.type === 'text') return typeof value === 'string';
+        if (q.type === 'scale5') return isIndex(value - 1, 5);
+        if (q.type === 'multi') return Array.isArray(value) && value.every(function (i) { return isIndex(i, q.options.length); });
+        return isIndex(value, q.options.length);
+    }
+
+    function isValidProgress(saved) {
+        return isPlainObject(saved) && isIndex(saved.step, TOTAL_STEPS) &&
+            isPlainObject(saved.context) &&
+            Object.keys(saved.context).every(function (key) { return typeof saved.context[key] === 'string'; }) &&
+            isPlainObject(saved.answers) &&
+            Object.keys(saved.answers).every(function (num) { return isValidAnswer(num, saved.answers[num]); });
+    }
+
+    function loadProgress() {
+        try {
+            var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
+            if (!isValidProgress(saved)) return;
+            currentStep = saved.step;
+            answers = saved.answers;
+            contextAnswers = saved.context;
+            finished = saved.finished === true;
+        } catch (e) { /* dato ilegible o almacenamiento bloqueado: se empieza de cero */ }
+    }
+
     function isFirstQuestionOfSection(stepIndex) {
         for (var i = stepIndex - 1; i >= 0; i--) {
             if (STEPS[i].type === 'question') return STEPS[i].data.section !== STEPS[stepIndex].data.section;
@@ -366,7 +413,7 @@
 
         if (cq.type === 'select') {
             var current = contextAnswers[cq.id] || '';
-            bodyHtml = '<select class="diag-select" id="ctx_' + cq.id + '"><option value="" disabled' + (current ? '' : ' selected') + '>Selecciona una opción</option>';
+            bodyHtml = '<select class="diag-select" id="ctx_' + cq.id + '" aria-label="' + cq.title + '"><option value="" disabled' + (current ? '' : ' selected') + '>Selecciona una opción</option>';
             cq.options.forEach(function (opt) {
                 bodyHtml += '<option value="' + opt + '"' + (current === opt ? ' selected' : '') + '>' + opt + '</option>';
             });
@@ -571,6 +618,7 @@
     }
 
     function updateNav() {
+        saveProgress();
         var backBtn = document.getElementById('backBtn');
         var nextBtn = document.getElementById('nextBtn');
 
@@ -700,6 +748,18 @@
         }
     }
 
+    // Las respuestas libres se recortan para que el enlace de WhatsApp no crezca sin límite.
+    // Se corta por carácter visible, para no partir banderas, tonos de piel ni tildes.
+    var MAX_FREE_TEXT = 600;
+
+    function clip(text) {
+        // Sin Intl.Segmenter (navegadores antiguos) se corta por punto de código.
+        var chars = window.Intl && Intl.Segmenter
+            ? Array.from(new Intl.Segmenter('es').segment(text), function (part) { return part.segment; })
+            : Array.from(text);
+        return chars.length > MAX_FREE_TEXT ? chars.slice(0, MAX_FREE_TEXT).join('') + '…' : text;
+    }
+
     function buildWhatsAppMessage(scores) {
         var totalLevel = getLevel(scores.total);
         var lines = [];
@@ -723,14 +783,14 @@
         var problema = (answers[4] || '').trim();
         if (problema) {
             lines.push('*Problema principal a resolver:*');
-            lines.push(problema);
+            lines.push(clip(problema));
             lines.push('');
         }
 
         var proceso = (answers[11] || '').trim();
         if (proceso) {
             lines.push('*Proceso a mejorar:*');
-            lines.push(proceso);
+            lines.push(clip(proceso));
             lines.push('');
         }
 
@@ -848,6 +908,8 @@
     }
 
     function finishQuiz() {
+        finished = true;
+        saveProgress();
         var scores = computeScores();
         renderResults(scores);
         prepareWhatsAppLink(scores);
@@ -867,6 +929,7 @@
         currentStep = 0;
         answers = {};
         contextAnswers = {};
+        finished = false;
         document.getElementById('diagForm').hidden = false;
         document.querySelector('.diag-intro-note').hidden = false;
         document.querySelector('.diag-progress-wrap').hidden = false;
@@ -885,7 +948,9 @@
     }
 
     function init() {
-        renderStep(0);
+        loadProgress();
+        var restoreResults = finished;
+        renderStep(currentStep);
 
         document.getElementById('nextBtn').addEventListener('click', goNext);
         document.getElementById('backBtn').addEventListener('click', goBack);
@@ -894,11 +959,13 @@
 
         document.getElementById('diagForm').addEventListener('submit', function (e) { e.preventDefault(); });
         document.getElementById('diagForm').addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+            if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON') {
                 e.preventDefault();
                 goNext();
             }
         });
+
+        if (restoreResults) finishQuiz();
     }
 
     document.addEventListener('DOMContentLoaded', init);

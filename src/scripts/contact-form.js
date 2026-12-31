@@ -34,7 +34,8 @@ if (form) {
     }
 
     const data = Object.fromEntries(new FormData(form))
-    const company = data.empresa ? ` de ${String(data.empresa).trim()}` : ''
+    const companyName = String(data.empresa || '').trim()
+    const company = companyName ? ` de ${companyName}` : ''
     const text = [
       `Hola KAIROS, soy ${String(data.nombre).trim()}${company}.`,
       `Quiero resolver esto: ${String(data.problema).trim()}`,
