@@ -347,7 +347,7 @@
     function loadProgress() {
         try {
             var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-            if (!saved || !STEPS[saved.step] || !saved.answers || !saved.context) return;
+            if (!saved || !Number.isInteger(saved.step) || !STEPS[saved.step] || !saved.answers || !saved.context) return;
             currentStep = saved.step;
             answers = saved.answers;
             contextAnswers = saved.context;
@@ -723,11 +723,14 @@
     }
 
     // Las respuestas libres se recortan para que el enlace de WhatsApp no crezca sin límite.
-    // Array.from evita partir un emoji por la mitad (encodeURIComponent fallaría).
+    // Se corta por carácter visible, para no partir banderas, tonos de piel ni tildes.
     var MAX_FREE_TEXT = 600;
 
     function clip(text) {
-        var chars = Array.from(text);
+        // Sin Intl.Segmenter (navegadores antiguos) se corta por punto de código.
+        var chars = window.Intl && Intl.Segmenter
+            ? Array.from(new Intl.Segmenter('es').segment(text), function (part) { return part.segment; })
+            : Array.from(text);
         return chars.length > MAX_FREE_TEXT ? chars.slice(0, MAX_FREE_TEXT).join('') + '…' : text;
     }
 
@@ -921,7 +924,13 @@
     function init() {
         loadProgress();
         var restoreResults = finished;
-        renderStep(currentStep);
+        try {
+            renderStep(currentStep);
+            if (restoreResults) finishQuiz();
+        } catch (e) {
+            // Lo guardado no sirve (otro formato o alterado): se empieza de cero.
+            restart();
+        }
 
         document.getElementById('nextBtn').addEventListener('click', goNext);
         document.getElementById('backBtn').addEventListener('click', goBack);
@@ -935,8 +944,6 @@
                 goNext();
             }
         });
-
-        if (restoreResults) finishQuiz();
     }
 
     document.addEventListener('DOMContentLoaded', init);
